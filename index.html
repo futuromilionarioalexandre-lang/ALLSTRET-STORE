@@ -18,48 +18,109 @@ main{max-width:520px;margin:auto;padding:0 18px 35px}.welcome{font-size:22px;fon
 .section h2{font-size:17px;margin:0 0 15px;display:flex;align-items:center;gap:10px}.mark{color:var(--red);font-size:21px}
 .item{width:100%;text-align:left;background:#222;border:1px solid #363636;color:white;border-radius:12px;padding:15px;margin:6px 0;font-size:14px;font-weight:650;display:flex;justify-content:space-between;align-items:center}
 .item small{display:block;color:#aaa;font-size:11px;font-weight:400;margin-top:4px}.arrow{color:var(--red);font-size:20px}
-.note{font-size:11px;color:#858585;text-align:center;line-height:1.5;margin:22px 10px}
-.panel{display:none}.panel.active{display:block}.back{border:0;background:none;color:#ff5262;padding:10px 0;font-size:14px}.panel h2{font-size:23px}.empty{padding:22px;background:#171717;border-radius:14px;color:#bbb;line-height:1.6;font-size:13px}
+.panel{display:none}.panel.active{display:block}.back{border:0;background:none;color:#ff5262;padding:10px 0;font-size:14px}.panel h2{font-size:23px}.empty{padding:22px;background:#171717;border-radius:14px;color:#bbb;line-height:1.6;font-size:13px;white-space:pre-line}
+input{width:100%;background:#222;border:1px solid #363636;color:#fff;border-radius:12px;padding:15px;margin:6px 0;font-size:16px}
+.enter{width:100%;background:var(--red);border:0;color:#fff;border-radius:12px;padding:15px;margin-top:10px;font-size:16px;font-weight:800}
+.error{color:#ff5262;font-size:13px;text-align:center;min-height:18px}
 footer{text-align:center;color:#666;font-size:10px;padding:15px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="brand">ALLSTRET <span>STORE</span></div><div class="tag">PREMIUM GAMING EXPERIENCE</div></header>
 <main>
-<div id="home">
-  <div class="welcome">Bem-vindo!</div>
-  <p class="sub">Escolha uma área para acessar os conteúdos.</p>
-  <section class="section">
-    <h2><span class="mark">◎</span> STORE SENSI</h2>
-    <button class="item" onclick="openPanel('sensi')"><span>Sensibilidade<small>Configurações de sensibilidade</small></span><b class="arrow">›</b></button>
-    <button class="item" onclick="openPanel('hud')"><span>HUD<small>Organização dos controles</small></span><b class="arrow">›</b></button>
-    <button class="item" onclick="openPanel('game')"><span>Configurações dentro do jogo<small>Opções e ajustes do Free Fire</small></span><b class="arrow">›</b></button>
-  </section>
-  <section class="section">
-    <h2><span class="mark">♛</span> VIP</h2>
-    <button class="item" onclick="openPanel('iphone')"><span>Ajustes do iPhone<small>Configurações do aparelho</small></span><b class="arrow">›</b></button>
-    <button class="item" onclick="openPanel('interface')"><span>Interface do celular<small>Personalização da interface</small></span><b class="arrow">›</b></button>
-    <div class="note" style="margin-bottom:0">Área VIP restrita a clientes autorizados.</div>
-  </section>
-  <p class="note">Conteúdos demonstrativos nesta primeira versão. Os packs e materiais serão adicionados depois.</p>
-</div>
-<div id="panel" class="panel">
-  <button class="back" onclick="goHome()">← Voltar</button>
-  <h2 id="panelTitle"></h2>
-  <div class="empty" id="panelText"></div>
+
+<form id="login" class="section">
+  <h2>Entrar</h2>
+  <input id="user" placeholder="Usuário" autocomplete="username" autocapitalize="none" autocorrect="off" required>
+  <input id="pass" type="password" placeholder="Senha" autocomplete="current-password" required>
+  <button class="enter" type="submit">Entrar</button>
+  <p class="error" id="error"></p>
+</form>
+
+<div id="app" hidden>
+  <div id="home">
+    <div class="welcome">Bem-vindo!</div>
+    <p class="sub">Escolha uma área para acessar os conteúdos.</p>
+    <section class="section">
+      <h2><span class="mark">◎</span> STORE SENSI</h2>
+      <button class="item" onclick="openPanel('sensi')"><span>Sensibilidade<small>Configurações de sensibilidade</small></span><b class="arrow">›</b></button>
+      <button class="item" onclick="openPanel('hud')"><span>HUD<small>Organização dos controles</small></span><b class="arrow">›</b></button>
+      <button class="item" onclick="openPanel('game')"><span>Configurações dentro do jogo<small>Opções e ajustes do Free Fire</small></span><b class="arrow">›</b></button>
+    </section>
+    <section class="section">
+      <h2><span class="mark">♛</span> VIP</h2>
+      <button class="item" onclick="openPanel('iphone')"><span>Ajustes do iPhone<small>Configurações do aparelho</small></span><b class="arrow">›</b></button>
+      <button class="item" onclick="openPanel('interface')"><span>Interface do celular<small>Personalização da interface</small></span><b class="arrow">›</b></button>
+    </section>
+    <button class="back" onclick="logout()">Sair da conta</button>
+  </div>
+  <div id="panel" class="panel">
+    <button class="back" onclick="goHome()">← Voltar</button>
+    <h2 id="panelTitle"></h2>
+    <div class="empty" id="panelText"></div>
+  </div>
 </div>
 </main>
 <footer>ALLSTRET STORE © 2026</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const copy={
-sensi:["Sensibilidade","Os conteúdos de sensibilidade aparecerão aqui quando forem adicionados pelo administrador."],
-hud:["HUD","Os modelos de HUD e suas imagens aparecerão aqui quando forem adicionados."],
-game:["Configurações dentro do jogo","Esta área reunirá as configurações disponíveis dentro do Free Fire."],
-iphone:["Ajustes do iPhone","Área VIP. O conteúdo será liberado para clientes autorizados. Esta versão demonstrativa ainda não possui autenticação."],
-interface:["Interface do celular","Área VIP. Aqui ficarão os ajustes de interface do iPhone, com imagens e instruções."]
-};
-function openPanel(k){document.getElementById('home').style.display='none';document.getElementById('panel').classList.add('active');document.getElementById('panelTitle').textContent=copy[k][0];document.getElementById('panelText').textContent=copy[k][1];window.scrollTo(0,0)}
-function goHome(){document.getElementById('panel').classList.remove('active');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+const db = supabase.createClient(
+  'https://ezrwwoyqluhlqeoejguf.supabase.co',
+  'sb_publishable_1zSMQitytxtmZADagdZAJQ_vrOGkYxW'
+);
+const $ = id => document.getElementById(id);
+
+function show(logged){
+  $('login').hidden = logged;
+  $('app').hidden = !logged;
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('error').textContent = '';
+  const name = $('user').value.trim().toLowerCase();
+  const { error } = await db.auth.signInWithPassword({
+    email: name.includes('@') ? name : name + '@allstret.example',
+    password: $('pass').value
+  });
+  if (error) {
+    $('error').textContent = error.status === 400 ? 'Usuário ou senha incorretos.' : 'Não foi possível entrar. Tente de novo.';
+    return;
+  }
+  $('pass').value = '';
+  show(true);
+});
+
+db.auth.getSession().then(({ data }) => show(!!data.session));
+
+async function openPanel(key){
+  $('home').style.display = 'none';
+  $('panel').classList.add('active');
+  $('panelTitle').textContent = '';
+  $('panelText').textContent = 'Carregando...';
+  window.scrollTo(0,0);
+  const { data, error } = await db.from('conteudos').select('titulo,texto').eq('chave', key).maybeSingle();
+  $('panelTitle').textContent = data ? data.titulo : '';
+  $('panelText').textContent = error ? 'Erro ao carregar o conteúdo.' : data ? data.texto : 'Conteúdo ainda não adicionado.';
+}
+
+function goHome(){
+  $('panel').classList.remove('active');
+  $('home').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+async function logout(){
+  await db.auth.signOut();
+  goHome();
+  show(false);
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
 </script>
-</body></html>
+</body>
+</html>
