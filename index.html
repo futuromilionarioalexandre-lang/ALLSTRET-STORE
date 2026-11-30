@@ -124,7 +124,9 @@ async function logout(){
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
-}
+} const abrir = openPanel; openPanel = k => { sessionStorage.setItem('aba', k); abrir(k); };
+const voltar = goHome; goHome = () => { sessionStorage.removeItem('aba'); voltar(); };
+if (sessionStorage.getItem('aba')) openPanel(sessionStorage.getItem('aba'));
 </script>
 </body>
 </html>
