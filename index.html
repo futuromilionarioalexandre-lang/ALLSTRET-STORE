@@ -100,7 +100,9 @@ async function openPanel(key){
   $('home').style.display = 'none';
   $('panel').classList.add('active');
   $('panelTitle').textContent = '';  $('link1').hidden = key !== 'sensi';
-  $('link2').hidden = key !== 'game';
+  $('link2').hidden = key !== 'game';   $('link1').querySelector('span').textContent = 'Store Sensi';
+  $('link2').querySelector('span').textContent = 'Store Sensi';
+  $('panelText').hidden = key === 'sensi' || key === 'game';
   $('panelText').textContent = 'Carregando...';
   window.scrollTo(0,0);
   const { data, error } = await db.from('conteudos').select('titulo,texto').eq('chave', key).maybeSingle();
