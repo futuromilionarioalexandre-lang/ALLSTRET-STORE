@@ -137,6 +137,22 @@ if (sessionStorage.getItem('aba')) openPanel(sessionStorage.getItem('aba')); ['l
   t.querySelector('button').onclick = () => { t.remove(); document.body.style.overflow = ''; };
   document.body.style.overflow = 'hidden';
   document.body.appendChild(t);
+}); ['link1','link2'].forEach(id => $(id).onclick = async e => {
+  e.preventDefault();
+  const nome = decodeURIComponent($(id).getAttribute('href'));
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;inset:0;z-index:20;background:#09090c;display:flex;flex-direction:column';
+  t.innerHTML = '<button class="back" style="text-align:left;padding:calc(12px + env(safe-area-inset-top)) 18px 12px">← Voltar</button><p style="text-align:center;color:#aaa">Carregando...</p><iframe style="flex:1;border:0;width:100%" hidden></iframe>';
+  const f = t.querySelector('iframe'), p = t.querySelector('p');
+  t.querySelector('button').onclick = () => { t.remove(); document.body.style.overflow = ''; };
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(t);
+  const { data, error } = await db.storage.from('guias').download(nome);
+  if (error) { p.textContent = 'Não foi possível abrir. Entre na sua conta e tente de novo.'; return; }
+  f.onload = () => { const a = f.contentDocument.querySelector('a[href="./"]'); if (a) a.style.display = 'none'; };
+  f.srcdoc = await data.text();
+  p.remove();
+  f.hidden = false;
 });
 </script>
 </body>
