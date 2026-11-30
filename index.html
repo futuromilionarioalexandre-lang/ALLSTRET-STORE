@@ -58,7 +58,8 @@ footer{text-align:center;color:#666;font-size:10px;padding:15px}
   <div id="panel" class="panel">
     <button class="back" onclick="goHome()">← Voltar</button>
     <h2 id="panelTitle"></h2>
-    <div class="empty" id="panelText"></div>
+    <div class="empty" id="panelText"></div> <a class="item" id="link1" href="Parte%201.html" style="text-decoration:none" hidden><span>Abrir Parte 1</span><b class="arrow">›</b></a>
+<a class="item" id="link2" href="Parte%202.html" style="text-decoration:none" hidden><span>Abrir Parte 2</span><b class="arrow">›</b></a>
   </div>
 </div>
 </main>
@@ -98,7 +99,8 @@ db.auth.getSession().then(({ data }) => show(!!data.session));
 async function openPanel(key){
   $('home').style.display = 'none';
   $('panel').classList.add('active');
-  $('panelTitle').textContent = '';
+  $('panelTitle').textContent = '';  $('link1').hidden = key !== 'sensi';
+  $('link2').hidden = key !== 'game';
   $('panelText').textContent = 'Carregando...';
   window.scrollTo(0,0);
   const { data, error } = await db.from('conteudos').select('titulo,texto').eq('chave', key).maybeSingle();
