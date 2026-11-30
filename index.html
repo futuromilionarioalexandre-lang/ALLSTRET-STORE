@@ -126,7 +126,18 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
 } const abrir = openPanel; openPanel = k => { sessionStorage.setItem('aba', k); abrir(k); };
 const voltar = goHome; goHome = () => { sessionStorage.removeItem('aba'); voltar(); };
-if (sessionStorage.getItem('aba')) openPanel(sessionStorage.getItem('aba'));
+if (sessionStorage.getItem('aba')) openPanel(sessionStorage.getItem('aba')); ['link1','link2'].forEach(id => $(id).onclick = e => {
+  e.preventDefault();
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;inset:0;z-index:20;background:#09090c;display:flex;flex-direction:column';
+  t.innerHTML = '<button class="back" style="text-align:left;padding:calc(12px + env(safe-area-inset-top)) 18px 12px">← Voltar</button><iframe style="flex:1;border:0;width:100%"></iframe>';
+  const f = t.querySelector('iframe');
+  f.onload = () => { const a = f.contentDocument.querySelector('a[href="./"]'); if (a) a.style.display = 'none'; };
+  f.src = $(id).href;
+  t.querySelector('button').onclick = () => { t.remove(); document.body.style.overflow = ''; };
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(t);
+});
 </script>
 </body>
 </html>
